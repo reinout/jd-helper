@@ -107,6 +107,9 @@ def find_documents(path: Path) -> list[core.Document]:
         for relevant_file in relevant_files:
             if relevant_file.name in SPECIAL_FILENAMES:
                 continue
+            if relevant_file.name.startswith("."):
+                # Also matches `.#xxxxxx.md` temp files that can't be loaded.
+                continue
             content = relevant_file.read_text(errors="replace")
             first_line = content.split("\n", maxsplit=1)[0]
             title = first_line.lstrip("#").strip()
